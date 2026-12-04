@@ -119,6 +119,11 @@ justify-content:center;z-index:60;transition:opacity .45s}
 .g-rec:active{color:#F05A14}
 .recp{margin-top:10px;background:rgba(255,255,255,.07);border-radius:4px;padding:10px 12px}
 .rec-nd{margin:0 0 8px;color:#9A8E85;font-size:12.5px;line-height:1.4}
+.env{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:3px;font-size:11px;
+font-weight:700;vertical-align:middle}
+.env-ok{background:#DDEFE4;color:#186B42}
+.env-fila{background:#FDE3D2;color:#A33C05}
+.env-off{background:#E7E2DA;color:#7A6A5E}
 .rec-it{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}
 .rec-it:first-of-type{border-top:0}
 .rec-it div{flex:1;min-width:0}
@@ -178,7 +183,7 @@ justify-content:center;z-index:60;transition:opacity .45s}
   <div class="hd">
   <div class="hrow">
     <div class="count"><span id="c-n">0</span><small>presentes</small></div>
-    <div class="who" id="c-who"></div>
+    <div class="who"><span id="c-who"></span><span id="c-env" class="env env-off" style="display:none"></span></div>
     <img class="mini" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAAB4CAMAAAAkCjdPAAAA/1BMVEVdLA4WTi33kxZhYVDfaBUaWFGfqZikPQkgKxz9awVoRx7n4NHzcyVyiXT1llqiXiDweDEGOU7/BwDqnErGx7eYimz2+fT//wD4gzq0agCVdlj/YWH1iEXvsI79oQsBb5+9wLD7gTO/PwAKgykA//90qYDJvqr/yFz/xqoAAADVWAwJMx0EJxTmWwsOCwfwZRAJNiEPFw2wRwvw59gBRm2ONwo2NCkBXIwpJRr+9OYrGAsAY5SVRBFMRji4Ug4tKyIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACui9xIAAAAQHRSTlP/////9f////8D//+l/yL/Zv8B////BAFUA/8CRhEP//+QBP8B////CQD+///+//z///////////////////7/yn0dNwAAEMtJREFUeNq1mw1/mzi2xmWDYwencfPWdjrTmdm9d/deAwZEAiUU8Pf/Vvs854g3x2nTmd9qJk4sY/11XnUkqNmjXe731+/99L/W/PfXAtnvjdCur9B5OMjLD9qPrzj3pfTqWniGtPfApGkYdl3e5a+1ruvcL/2dv97mn4XhgcO/3/9C3D9Bw/vGxLH9XovjH1zw+jdNQwnJM78KravcgP+NhqGrLiXv0txew2KNsKJJm705bTrK2d5XrrZxDt71rdnDSzrQoig7M+TQsv7TDENmC7SMvZPLZ71Zf33Wf2y7Q3q1NxSusqezymLvz4uxvVthNIyBl3hxcb99RNv++bCQXhltpb3b7cUFezNHyjK9IIptBfNdmyuqckrLFPfuefs8tseLTCYdxRePz0J7fETvu1gvzi747qTXtajnNfBO46tw8ZxH3OO0PW8X/CC+mHU/X4gRsvvT3mwGFAVYczhcGcRbbBerlV4QOS0MuO10jKFXBJY/PPZenPRuV3E2wDhmtlotbIz4I87iK4uVw2VRNJFuyzaMES8cm/bUv7bQ70ovZa+KKVMblQnaIsusJQ4xhyDAd1YzAzrcipP0RMTnh7ifw4q+6vXiqXDb7YK9csUpbgXviRXHMCAoRl/2EkfbWM+NoQO7wdybd30v1QrtwMrb5/vYRYKoUiSJVZkHh5M5ZC9xuD5ebWc4Lx6tS2e57y9lu7j/8/7+IhoV6fQmuMMgnWg47vPJCe7xddxDj1vEPaF3Svkdq1fMcJp8shVyAqBvwWUvpFtI5skmbUF3X6jPx1PcQuVCPCAiVtnPSDfFRVMcQTKeePsYCMStVGJJe39PukGZEmxIouoXq2yCiyPHQ1tk0V+VzolHhvAW/ZjwiniCi16NO9o/PgkEuvxrnhldMDWoZw4eQ5+f48ibrFg9biERc3Ead2L8nt3/YTmHjGnv+d7hOFosUR6d4Mhb9KYbcB6t+W7IH57ms3fU2INmMUzS5RqPvZNEALtIW2lyBy6d4MZP42yWMx81D96Pqf957MXAfSbdbu/7XskwcEA3/+wcLqMyo3gWCEPbim1ib9sPrRKLgwzX9r1bcX7EdzzG/EvpNF4kDZzinh+df3iPz9PelTrpw/N2tjTKtatsGvSnuLG6gNMQN1vMNUWhf3HxOOvVTOXdP5/20mQ/xKnjQq/exbuhUvEWcdwvlVj03AeeFCUuD0fetDcSVU5pM8+MXyvupoWYVgFZNnRGY07Ootm1ml6mNH7+Ci6LomiebLMXHSefvbg8O+2Y4qIfNIqyif5ec7gDcNg2fKf5dYJmwr/VGjviwu9ul0xiCmOSJO87wr+w58pnOE5gGA1/hu4P/FkkBi0PQZ0NIB+O0+87DtO+8a/8+9KFMiB/mySHNuvCD6BQ7NeapuGuzSHlynCc5zjNfv4CPY9DTzpKKJP1ocoksUnSLHf81bfaFP4w9og5zMkyoykuHXEYe4nmT9RBXRbAAWQ78qhYU9VV0FZJsjFNmA5jD0ptRHZff50oc4JLl66lE1xd54URngmXQbLTK/y7u+XdroW0pghVqcMkcb01oalNHo6uMMfxKwNtuTz0VhZd0i0J7MI7kzSp7/shX3D93UMAIU1+mLoIDJJzcjNPOPFMdI20pT/gcuJqNVcRhndV0vnkhdg6+aHvL+/uAkufnblkmpvDYfR1iNKd4KbCLZfDTP0BxwmHfpXYujbG1pVpfCIh5F2Q1GE6un3v1xMnGnDpWdxwcVjXvTJhi7BOyrIEsrIwW2VM04Hj3z1YKPkQTlwxPAmrPH4DTsIOrqjahJxJ2bbHpKqONim9tsQyBo8gsFWF9iolAtPETxHOcENWOafMQ+8rDLiqPFowPM9Wpj56F573joWUbIPTu89QaB+uvUcWts7DV3CHlzjNmBCPoXBs27Y0rQk825b1538/XPwr0rMYa5qmWz7UNk/7JKLmS/MwPVHmmDP9kZZOaJBMtAk1llXb7j63VWA9iPYOizzKNzATa6uaFqbqNOH2UoYu0Y24OHZ9/hgHvTJN0nqlhbHoGXCSNth9rgIjuIUlbMFda13hQ0h/hPbSIV/3mXsed3HsptTz0gnN80pjjxjdKxEKVWuaz3VQVZ4XQDjQYm6fsBMWnufBj5rDyVI3hDlKo8OAk0kwjqb5ErIhOR4NcA9wPnss4SnG2rIUweCaC8X1DS5bpM5lxkAflNnjJmvWuFrBXiVUWdeJ9R4+PxxrY6tjnRxrwcFwlsaDiAiHoVUSEtPhzrtKOEu0arjjMal3/nJn6s8PD15iagiQVCAeI1DUVxAMJu/rj9Rnjslni++AO8xxhzmuLmF743fG+HfGfIYaCyQ0LEVMK7QZdwD/Q96skPEfRgGH8H2Bm2U61SVF6Tq4nbnbwWk8u0YroF36arzQXQxeqm4ydpc3n7nwHyawF8rsF8nZwgo71L6p0HZ3G+DqfJ2HucE0kKirSDZnwEXNjIb1brc7lW+KC8KxqpisBdYra+OTVjXLTeu1NU2Ug8cqQg5BSayKydeklmlMQ94LZUqKRpg27BhTnnOUqi2tw3UdlNnCI/J1yNzLRagm0iKDTWCh0GDiXZDk0xTaTLJKHEC0qJktUzmSMrJW4hegmaWxAQI+F22iFQX+51JhinxuN8Hhk501kwIrjye4aJN3XRYcwlGfTM1JjRA3fgPP7JIyCKwBLZfxfdEb3nazBAJVEiW4IAnHEtDMcNHGBNkGH2w6lw1yLgTJsawTg2qBivWOItz6uxV+3tCwGu+qTYzVBIfNHCetS/NNA3XmsqrWRYG1G0kpYVVr4DYiTq6iTSXinYopTnmobZzhNlGuW5LDDLcJAzhp2GwOFK6AcRDOXAws1jnS1s52c4l4UwSFNWfhh43wFJe7+IqiYMClI477MmjVRLAWKhPlWdYlBumlyBHjIuDZbdJQZDbitnRc1IP5AZ6T6SZUcWGPm9xIiJH2QGuMFEHMIcQzp4D5ktU1HF8DopCGd4auEoVBZGRv3sddj5vetsAqQlweaIVCa6zxNl+fcZWcLLhr6ju0Bl5OXLMJNv3m/AQ3PRFTVRZdAyc5liX3H6RRvvwUVtBPYBNcrhtHwRW5sU0QTM4CBOcTNxFPDhJskq+JC3fAlcfSotYsJLYFNyF2ziUb7gDDAQdeU9v50QMc0Oddks1EPNnZU7h1rrjaEMdiLFdtKm3unTlgaRpOlGmaIrHT84AoNof0ijgTz8/h6ScUZb32kWh3hmUzlWkkDnyGwnqKxHoIPYVN57TLFA1dJvHsGCeG3a7M+zQNpsZDXZwYpeX5DEd15hrpGhBrjfHGMHt0vTLdikDc/OShOaTvzac0RbLmofHTE182PGMQy+WK8w3UKZV0MbnDKS6au2Qt6uzSUZfQLUwnIz65/+K44x2ua3HNr9+0rShaKF7Z45aBoWsKbj27qUo3hUsoLXQeJMLVDIObP76NbRVHUPgH88FPkT9X0gfR6iJ0tDW0GRKHuYqvGHQ5UKHK5EXswjdc6hRabmrqkiL88QeZX79+vRFP2cvdSRNn0iVnNbksZCpeiEVrCW2SZzX0RH2nzYwig4aiA7QNhxxaFge8uWx4F7uJN+jZJLbxZThT9zg/qZs74dVcIRgJbi7zNtVyUddQZ/KEIZ0mv351pgNOjbeC1SyXTspmrcP5y2Bj1pTvCO/kJGT9ZoJ8gSu00/DbSM833+Y4BvmHvfnFaRM0SEW3xo5HHKOAqOFyh+y+QzVGHgs+jqU1c62J3yiuGHbw0m5mqlRdXu1vzaVqk9FmmJfr2so6rrg8Xy4pT4fqDwW17NBZVNST8xzZqxe52pyC2c3NqqepcE/il9f7a/OR2kyJA1CXYitbOucX2OmbDQTBOnt007d2eLW25/bqxZK1+jaI5nSZMaX4H25hu0tqE4lFJ456XEXocQilZSBj22M1CDQVbnNzc7OxIrOp4W9P30aSguko9MtLuopzFlnUvAdu5Gwy4uCd+XKndSzLiBOgTZ501JUgrb35OtejWm7DZwL2H+WJDkQ603TdctMoLx7dwrgECRMudwRR8rZ0WrCO2oeXOuDXb9++TmUT93wS4a74BAlwv9NZIN7Ca1GXszmgAclp1Pf53quxRS0T3Tcmqnq6YD/0IM6UNgh3e+kej6F4sB63+ii5BOl99izXoV6jcBhs9jz4S6s8OQNECbP6Now98f1ph4b4Vf94DMTDspBGYj6MUjqgZ5i41r3D+Ai9sq2PR3PsLWjhq0/zADtxyT7mnHCCU+dsNBhklB5Ij1EJpa6GJlt7PKKSV15dDfH8bXg5bTeIObrlr/sRx9gzDAaNAh4OOd6AC1NjUUe0eGlrdRcmGUvI0+tthXWVMXd5O+D2kslCOa9QqySOh2V8nReOl7MIbAEFUzd4SeLZG9Xa6hUcI/yQ/qYPUjncx8svqagzPlYMZoa54LhTQPJlMIDHLQpcxcKh+vhr26TX2gTYa5Y0qvJq/8/9BIdY/w1zgDp5GlOKriqJCWQzLDmFL9usnOcposrKmQ9aT25Wr6vyJmLI+V9++TjDqTpZAtId6OrMu8BVsswVqL8KEQ9VJ3kuVfPcym5W36NhJUA++XU/x328/H9fC2owuASZHWtxBHXi1j6Kt64TLAxqOjvgJhqcKxU0Gu7KGW6CA/9azZe1iC7guv9jkdJaFQ+FV6GHDscjq3iHO05w59xkQ8N9uL19gYP53juenP7WaxYNpZHsSR6a7xdWeG0foaywN6/T6Cb+l9tBuAlOH75jMosFZ7CwSopMtCpaSx1mZEuEwlOSJi35qu1A62aGm+M0uQjvSJx/Zxhn3rAc8Yc7b6pT82ZdVsdpyTWjiVPKKnce9/HyQ88TX7kzNf3UM44nJUkt6ywLQeKOjNKbc8nEyTanzXD7j7cjr64LxckJJnmMv3Uh4vGgXXAV97b2bASco81x0LLwGuGZu2YDz2Nge24LBAMSV404TKR96SykhUK73X8H1/M6OT7vgg19hQKWGg7gzXBSTSCxnDpJJBHwQrYXOH5OXlgBiIpTcSWPbLVm5VmLO/zQFRYpwZuLd4O9HHPJGdoL3B7VGeOB+TNGPDiaVIJkmfWAS+QoHBMpKztXJJecs7SXuP2txp8a0FZH5VVaWde2UG2qMq3H4hr5+mamSDqJf32GdgYnqy0fIw55jhU7HgQtuDtIjHHVLH/gQ8Qh9k4VefXlHO0sDhd+ueoFRMyLtyAUeK8L8diXz/jttZJg+kTGZyWinSqSD+6+EcdLP4mAZuAlrOQLyWGQVdfy0isdzvZWE9F8LN4f92/HIcHos9JpVzmeuCI1KQWLJ2seijXazpY0HvUoVuufgf4JnETEJ3lkO1ABdecjOM008BLUM0dGIHBy6KWifdpPk/IbcXuUTiqgalQXHMmYGvm84QOcHD8eeYUJe9E+7n8eJxb8TZ5070agLqkC5P28tqoQh/xU9QiroUre/yUcLfhBYjDtNg7IzOV4vIFWVpV472anj8p/+J5oP8KJRjUm0l0PlJTpMndbTmDU46s+8jac/uOBObDmfYUjcUrbNCPsdv83cdToHBjLfQxWZOVEMvjj5eUPB/sxTodxwG4ETm1G57+9fMNQb8Ep8HcHNP1zVIM3+p/+922wt+IQuAx7BwyUZ7pBsv3lG4d5Kw5ReDuoNAw2m0BhV7/9BOxncOp3Dqj/IkVhv//EED+Dc8B/+L7C/gHXv73+qQF+Dqc2/PKJT6z8Bdh+/x/LSEQnZHy9wgAAAABJRU5ErkJggg==">
   </div>
   <div class="search">
@@ -222,6 +227,78 @@ const $=id=>document.getElementById(id);
 const cpfFmt=c=>c?c.slice(0,3)+'.'+c.slice(3,6)+'.'+c.slice(6,9)+'-'+c.slice(9):'';
 
 function chave(){return 'sentinelas::'+norm(state.ev).replace(/\s+/g,'-')}
+/* ---- envio online -------------------------------------------------
+   Regra unica deste bloco: ELE NUNCA PODE DERRUBAR A CHAMADA.
+   Toda funcao daqui e a prova de erro; se qualquer coisa falhar, o app
+   segue funcionando exatamente como antes, offline. Com ENVIO.url vazia
+   o bloco fica inerte e nada muda na tela.
+   A senha fica visivel no codigo da pagina: serve para barrar envio
+   casual, nao para trancar a porta. ------------------------------- */
+const ENVIO = { url: '', senha: 'clZSeLsI9TVPtHr8CBABzEv5' };
+const K_FILA = 'sentinelas::fila';
+const K_APAR = 'sentinelas::aparelho';
+
+function aparelho(){
+  try{
+    let a = localStorage.getItem(K_APAR);
+    if(!a){ a = Math.random().toString(36).slice(2,8); localStorage.setItem(K_APAR,a); }
+    return a;
+  }catch(e){ return 'sem-id'; }
+}
+function lerFila(){
+  try{ return JSON.parse(localStorage.getItem(K_FILA)||'[]'); }catch(e){ return []; }
+}
+function gravarFila(f){
+  try{ localStorage.setItem(K_FILA, JSON.stringify(f)); }catch(e){}
+}
+// chamada de dentro do fluxo de presenca: engolir qualquer erro aqui e
+// proposital - perder um envio e aceitavel, perder a marcacao nao e.
+function enfileirar(ev){
+  try{
+    const f = lerFila(); f.push(ev); gravarFila(f);
+    pintarEnvio(); enviar();
+  }catch(e){}
+}
+let enviando = false;
+function enviar(){
+  try{
+    if(enviando || !ENVIO.url) return;
+    const f = lerFila();
+    if(!f.length){ pintarEnvio(); return; }
+    if(!navigator.onLine){ pintarEnvio(); return; }
+    enviando = true; pintarEnvio();
+    const lote = f.slice(0, 200);
+    // text/plain evita a verificacao previa de CORS do Apps Script
+    fetch(ENVIO.url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+                       body: JSON.stringify({senha:ENVIO.senha, aparelho:aparelho(), eventos:lote}) })
+      .then(r => r.json())
+      .then(r => {
+        // a fila so e limpa quando a planilha confirma que gravou
+        if(r && r.ok){ gravarFila(lerFila().slice(lote.length)); }
+        enviando = false; pintarEnvio();
+        if(lerFila().length) setTimeout(enviar, 1500);
+      })
+      .catch(() => { enviando = false; pintarEnvio(); });
+  }catch(e){ enviando = false; }
+}
+function pintarEnvio(){
+  try{
+    const el = document.getElementById('c-env'); if(!el) return;
+    if(!ENVIO.url){ el.style.display='none'; return; }
+    el.style.display='inline-block';
+    const n = lerFila().length;
+    if(!navigator.onLine){ el.className='env env-off'; el.textContent = n? ('sem rede \u00b7 '+n) : 'sem rede'; return; }
+    if(enviando){ el.className='env env-fila'; el.textContent='enviando\u2026'; return; }
+    if(n){ el.className='env env-fila'; el.textContent = n+' na fila'; return; }
+    el.className='env env-ok'; el.textContent='enviado';
+  }catch(e){}
+}
+try{
+  window.addEventListener('online', enviar);
+  window.addEventListener('offline', pintarEnvio);
+  setInterval(enviar, 20000);
+}catch(e){}
+
 function salvar(){
   if(memOnly) return false;
   try{ localStorage.setItem(chave(),JSON.stringify(state)); return true; }
@@ -236,6 +313,20 @@ function carregar(ev){
   return null;
 }
 try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); }catch(e){ memOnly=true; }
+
+/* ===== EVENTO DESTA PUBLICACAO ====================================
+   Trave o evento AQUI antes de publicar. Com isto preenchido, o
+   operador so digita o proprio nome: nao existe campo de evento nem
+   de data na tela, e nao ha como dois aparelhos gravarem o mesmo
+   evento com nomes diferentes.
+     e = nome do evento, SEM a data
+     d = data no formato AAAA-MM-DD
+     h = hora de inicio (so aparece na tela, opcional)
+   Para voltar ao modo em que o operador digita, deixe e e d vazios.
+   Um link com ?e=...&d=...&h=... continua tendo prioridade sobre
+   isto, para o caso de precisar desviar um aparelho para outro
+   evento sem republicar o app. */
+const EVENTO_FIXO = { e:'RPM', d:'2026-12-05', h:'07:00' };
 
 function nomeEvento(){
   const nm=$('g-ev').value.trim(), v=$('g-dt').value;
@@ -253,7 +344,7 @@ function mostrarEvento(){
 
 $('g-go').onclick=()=>{
   const op=$('g-op').value.trim(), ev=nomeEvento();
-  if(!op){ toast('Escreva o seu nome'); return; }
+  if(op.length<3){ toast('Escreva o seu nome completo'); return; }
   if(!ev){ toast('Evento não definido — abra pelo link que o responsável enviou'); return; }
   try{ localStorage.setItem('sentinelas::ultimo-evento', $('g-ev').value.trim()); }catch(e){}
   const ant=carregar(ev);
@@ -270,6 +361,10 @@ function lerConfig(){
     try{ localStorage.setItem('sentinelas::evento-config', JSON.stringify(c)) }catch(err){}
     return c;
   }
+  // o evento travado na publicacao vence o que ficou guardado no
+  // aparelho: senao, o aparelho que serviu no evento passado abre o
+  // app com o nome do evento velho.
+  if(EVENTO_FIXO.e && /^\d{4}-\d{2}-\d{2}$/.test(EVENTO_FIXO.d)) return EVENTO_FIXO;
   try{ const v=localStorage.getItem('sentinelas::evento-config'); if(v) return JSON.parse(v); }catch(err){}
   return null;
 }
@@ -386,6 +481,12 @@ function marcar(id,dados){
     if(dados.fam) state.pres[id].fam=dados.fam;
   }else if(dados){ state.pres[id].tel=dados; }
   const ok=salvar(); render();
+  try{
+    const r0=achar(id);
+    enfileirar({evento:state.ev, operador:state.op, acao:'conferir',
+                chave:String(id), pessoa:r0?r0[NOME]:'', origem:(r0&&r0[TOP]==='avulso')?'avulso':'lista',
+                ts:state.pres[id].ts});
+  }catch(e){}
   const c=Object.keys(state.pres).length;
   toast(ok ? 'Registrado e salvo · '+c+' no total' : 'Registrado · '+c+' — SALVE O ARQUIVO');
 }
