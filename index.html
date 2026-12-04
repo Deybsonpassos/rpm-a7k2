@@ -494,7 +494,8 @@ function marcar(id,dados){
     // para remontar a pessoa sem depender de mais nada.
     const novos = ex ? ['cpf','tel','lgnd'].filter(k=>ex[k])
                      : ['cpf','tel','lgnd','fam'].filter(k=>p[k]);
-    enfileirar({evento:state.ev, operador:state.op, acao:'conferir',
+    const cfg=(typeof lerConfig==='function'? (lerConfig()||{}) : {});
+    enfileirar({evento:state.ev, data:cfg.d||'', operador:state.op, acao:'conferir',
                 chave:String(id), pessoa:r0?r0[NOME]:'', origem:(r0&&r0[TOP]==='avulso')?'avulso':'lista',
                 ts:state.pres[id].ts,
                 cpf : p.cpf  || (ex&&ex.cpf)  || (r0&&r0[CPF])  || '',
