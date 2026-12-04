@@ -438,6 +438,9 @@ function render(){
 
 function faltam(r){
   const f=r[FALTA]|0, l=[];
+  // CPF e a chave de identidade da matriz. Quem esta na base sem CPF nunca
+  // tinha como ganhar um: o app so pedia telefone, LGND e familia.
+  if(!String(r[CPF]||'').trim()) l.push('CPF');
   if(f&F_TEL) l.push('telefone');
   if(f&F_LGND) l.push('nº LGND');
   if(f&F_FAM) l.push('família');
@@ -476,6 +479,7 @@ function toggle(id){
 function marcar(id,dados){
   state.pres[id]={ts:Date.now(),op:state.op};
   if(dados&&typeof dados==='object'){
+    if(dados.cpf) state.pres[id].cpf=dados.cpf;
     if(dados.tel) state.pres[id].tel=dados.tel;
     if(dados.lgnd) state.pres[id].lgnd=dados.lgnd;
     if(dados.fam) state.pres[id].fam=dados.fam;
@@ -483,9 +487,21 @@ function marcar(id,dados){
   const ok=salvar(); render();
   try{
     const r0=achar(id);
+    const p=state.pres[id]||{};
+    const ex=state.extra.find(x=>x.id===Number(id))||null;
+    // 'novos' marca o que o operador digitou AGORA. O resto vai junto so para
+    // que a linha da planilha se baste: se o .json do aparelho se perder, da
+    // para remontar a pessoa sem depender de mais nada.
+    const novos = ex ? ['cpf','tel','lgnd'].filter(k=>ex[k])
+                     : ['cpf','tel','lgnd','fam'].filter(k=>p[k]);
     enfileirar({evento:state.ev, operador:state.op, acao:'conferir',
                 chave:String(id), pessoa:r0?r0[NOME]:'', origem:(r0&&r0[TOP]==='avulso')?'avulso':'lista',
-                ts:state.pres[id].ts});
+                ts:state.pres[id].ts,
+                cpf : p.cpf  || (ex&&ex.cpf)  || (r0&&r0[CPF])  || '',
+                lgnd: p.lgnd || (ex&&ex.lgnd) || (r0&&r0[LGND]) || '',
+                fam : p.fam  || (r0&&r0[FAM]) || '',
+                tel : p.tel  || (ex&&ex.tel)  || '',
+                novos: novos.join(',')});
   }catch(e){}
   const c=Object.keys(state.pres).length;
   toast(ok ? 'Registrado e salvo · '+c+' no total' : 'Registrado · '+c+' — SALVE O ARQUIVO');
@@ -494,6 +510,7 @@ function marcar(id,dados){
 function completar(id,r){
   const fl=faltam(r);
   let campos='';
+  if(fl.indexOf('CPF')>=0) campos+='<input id="c-cpf" type="tel" inputmode="numeric" placeholder="CPF (so numeros)">';
   if(fl.indexOf('telefone')>=0) campos+='<input id="c-tel" type="tel" inputmode="numeric" placeholder="Celular com DDD">';
   if(fl.indexOf('nº LGND')>=0) campos+='<input id="c-lgnd" type="tel" inputmode="numeric" placeholder="Número LGND">';
   if(fl.indexOf('família')>=0) campos+='<input id="c-fam" type="tel" inputmode="numeric" placeholder="Família">';
@@ -506,6 +523,7 @@ function completar(id,r){
   setTimeout(()=>{const p=$('sheet').querySelector('input'); if(p) p.focus();},120);
   const pegar=()=>{
     const d={};
+    if($('c-cpf')&&$('c-cpf').value.replace(/\D/g,'')) d.cpf=$('c-cpf').value.replace(/\D/g,'');
     if($('c-tel')&&$('c-tel').value.replace(/\D/g,'')) d.tel=$('c-tel').value.replace(/\D/g,'');
     if($('c-lgnd')&&$('c-lgnd').value.replace(/\D/g,'')) d.lgnd=$('c-lgnd').value.replace(/\D/g,'');
     if($('c-fam')&&$('c-fam').value.replace(/\D/g,'')) d.fam=$('c-fam').value.replace(/\D/g,'');

@@ -1,4 +1,4 @@
-const CACHE = 'chamada-doc-v11';
+const CACHE = 'chamada-doc-v12';
 // Todos os apps publicados em deybsonpassos.github.io dividem a MESMA origem,
 // e o cache tambem e por origem. Apagar "todo cache que nao e o meu" apagaria
 // o modo offline do app de convidados - e ele faria o mesmo com este.
