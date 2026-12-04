@@ -492,7 +492,7 @@ function marcar(id,dados){
     // 'novos' marca o que o operador digitou AGORA. O resto vai junto so para
     // que a linha da planilha se baste: se o .json do aparelho se perder, da
     // para remontar a pessoa sem depender de mais nada.
-    const novos = ex ? ['cpf','tel','lgnd'].filter(k=>ex[k])
+    const novos = ex ? ['cpf','tel','lgnd','top'].filter(k=>ex[k])
                      : ['cpf','tel','lgnd','fam'].filter(k=>p[k]);
     const cfg=(typeof lerConfig==='function'? (lerConfig()||{}) : {});
     enfileirar({evento:state.ev, data:cfg.d||'', operador:state.op, acao:'conferir',
@@ -502,6 +502,7 @@ function marcar(id,dados){
                 lgnd: p.lgnd || (ex&&ex.lgnd) || (r0&&r0[LGND]) || '',
                 fam : p.fam  || (r0&&r0[FAM]) || '',
                 tel : p.tel  || (ex&&ex.tel)  || '',
+                top : ex ? (ex.top||'') : ((r0&&r0[TOP]!=='avulso') ? (r0[TOP]||'') : ''),
                 novos: novos.join(',')});
   }catch(e){}
   const c=Object.keys(state.pres).length;
@@ -540,6 +541,7 @@ function abrirNovo(pre){
     '<input id="s-nm" placeholder="Nome completo" value="'+esc(d?'':(pre||''))+'">'+
     '<input id="s-cp" type="tel" inputmode="numeric" placeholder="CPF" value="'+esc(d?pre:'')+'">'+
     '<input id="s-lg" type="tel" inputmode="numeric" placeholder="Número LGND">'+
+    '<input id="s-tp" type="tel" inputmode="numeric" placeholder="TOP (turma), se souber">'+
     '<input id="s-tl" type="tel" inputmode="numeric" placeholder="Celular com DDD">'+
     '<div class="acts"><button class="sec" id="s-c">Cancelar</button>'+
     '<button class="pri" id="s-a">Adicionar e marcar</button></div>';
@@ -565,7 +567,9 @@ function abrirNovo(pre){
     }
     const id=900000+state.extra.length;
     state.extra.push({id,nome:nm,cpf:cp,
-                      lgnd:$('s-lg').value.replace(/\D/g,''),tel:$('s-tl').value.replace(/\D/g,'')});
+                      lgnd:$('s-lg').value.replace(/\D/g,''),
+                      top:$('s-tp').value.replace(/\D/g,''),
+                      tel:$('s-tl').value.replace(/\D/g,'')});
     fechar(); $('q').value=''; busca=''; marcar(id);
   };
 }
